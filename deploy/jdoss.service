@@ -1,0 +1,17 @@
+[Unit]
+Description=JDOSS CMMS scheduler
+After=postgresql.service
+[Service]
+User=www-data
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/jdoss/storage /srv/jdoss/bootstrap/cache
+UMask=0027
+WorkingDirectory=/srv/jdoss
+ExecStart=/usr/bin/php artisan schedule:work
+Restart=always
+RestartSec=15
+[Install]
+WantedBy=multi-user.target

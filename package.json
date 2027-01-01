@@ -1,0 +1,29 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@inertiajs/vue3": "^2.3.29",
+    "@playwright/test": "^1.66.1",
+    "@prettier/plugin-php": "^0.26.0",
+    "@primeuix/themes": "^1.2.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "axios": "^1.23.0",
+    "jsbarcode": "^3.12.3",
+    "lucide-vue-next": "^1.0.0",
+    "papaparse": "^5.7.2",
+    "prettier": "^3.10.3",
+    "primevue": "4.3.9",
+    "qrcode": "^1.5.4",
+    "read-excel-file": "^9.3.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vue": "^3.5.48"
+  }
+}

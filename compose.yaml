@@ -1,0 +1,70 @@
+x-app: &app
+  image: jdoss-cmms:1.0.6
+  pull_policy: never
+  restart: unless-stopped
+  environment:
+    TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+    EMERGENCY_EMAIL: ${EMERGENCY_EMAIL:-}
+    MAIL_MAILER: ${MAIL_MAILER:-log}
+    MAIL_HOST: ${MAIL_HOST:-localhost}
+    MAIL_PORT: ${MAIL_PORT:-587}
+    MAIL_USERNAME: ${MAIL_USERNAME:-}
+    MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+    MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-cmms@example.invalid}
+    LOG_CHANNEL: stderr
+    APP_NAME: "JDOSS CMMS"
+    APP_KEY: ${APP_KEY:?Generate a key}
+    SOURCE_URL: ${SOURCE_URL:-https://github.com/jdfoss/cmms}
+    APP_URL: ${APP_URL:-http://localhost:8080}
+    SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-false}
+    DB_CONNECTION: pgsql
+    DB_HOST: db
+    DB_DATABASE: jdoss
+    DB_USERNAME: jdoss
+    DB_PASSWORD: ${DB_PASSWORD:?Set a database password}
+    MCP_ENABLED: ${MCP_ENABLED:-false}
+    MCP_PASSWORD: ${MCP_PASSWORD:-}
+    MCP_DOCUMENTS: ${MCP_DOCUMENTS:-false}
+    MCP_CLIENTS: ${MCP_CLIENTS:-}
+  depends_on:
+    db:
+      condition: service_healthy
+  volumes:
+    - files:/srv/jdoss/storage/app/private
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        install -m 0755 /bootstrap.sh /docker-entrypoint-initdb.d/jdoss.sh
+        exec docker-entrypoint.sh postgres
+    environment:
+      POSTGRES_PASSWORD: ${PG_ADMIN_PASSWORD:?Set a distinct postgres password}
+      DB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./deploy/init.sh:/bootstrap.sh:ro
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres","-h","localhost"]
+      interval: 5s
+      retries: 15
+  web:
+    build: .
+    healthcheck:
+      test: ["CMD","curl","-fsS","--max-time","5","http://127.0.0.1:8080/up"]
+      interval: 20s
+      timeout: 7s
+      start_period: 20s
+      retries: 3
+    <<: *app
+    ports: ["127.0.0.1:8080:8080"]
+  scheduler:
+    <<: *app
+    user: www-data
+    command: ["bash","deploy/scheduler.sh"]
+volumes:
+  data:
+  files:

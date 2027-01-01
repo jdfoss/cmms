@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>JDOSS · Offline field notes</title>
+  <style>
+    body {
+      font: 1rem/1.6 system-ui;
+      max-width: 32rem;
+      margin: 5vh auto;
+      padding: 1rem;
+      color: #15253b;
+    }
+    label,
+    textarea,
+    select,
+    button {
+      display: block;
+      font: inherit;
+      margin: 0.7rem 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 0.6rem;
+      background: #06685e;
+      color: white;
+      border: none;
+    }
+  </style>
+  <main>
+    <h1>Offline field notes</h1>
+    <p>
+      Use only your own saved assignments. Notes stay on this device until you
+      return to My work at the same site and sync.
+    </p>
+    <form hidden>
+      <label>Saved assignment<select required></select></label
+      ><label
+        >Field note<textarea
+          required
+          maxlength="3000"
+          rows="6"
+        ></textarea></label
+      ><button>Save on this device</button>
+    </form>
+    <p role="status">
+      No assignments saved. Enable offline notes in My work when connected.
+    </p>
+    <a href="/">Reconnect</a>
+  </main>
+  <script src="/offline.js"></script>
+</html>

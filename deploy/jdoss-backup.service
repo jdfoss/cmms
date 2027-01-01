@@ -1,0 +1,9 @@
+[Unit]
+Description=JDOSS daily backup
+After=postgresql.service docker.service
+[Service]
+Type=oneshot
+UMask=0077
+EnvironmentFile=-/etc/jdoss-backup.conf
+WorkingDirectory=/srv/jdoss
+ExecStart=/bin/bash deploy/backup.sh /var/backups/jdoss
